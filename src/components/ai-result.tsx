@@ -28,7 +28,7 @@ export function AiResult({ output, timestamp, loading, onRegenerate, share }: Pr
   const filenameBase = () => {
     const d = new Date(timestamp);
     const pad = (n: number) => String(n).padStart(2, "0");
-    return `flowmind-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+    return `ubuntu-labs-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
   };
 
   const downloadTxt = () => {
@@ -54,7 +54,7 @@ export function AiResult({ output, timestamp, loading, onRegenerate, share }: Pr
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(14);
-    doc.text("FlowMind AI Output", margin, margin);
+    doc.text("Ubuntu Labs AI Output", margin, margin);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor(120);

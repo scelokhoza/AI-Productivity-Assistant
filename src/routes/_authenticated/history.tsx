@@ -10,7 +10,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { clearHistory, removeHistoryEntry, useHistory, type HistoryEntry } from "@/lib/history-store";
 import type { ToolKind } from "@/lib/ai-service";
 
-export const Route = createFileRoute("/_authenticated/history")({ component: HistoryPage });
+export const Route = createFileRoute("/_authenticated/history")({
+  component: HistoryPage,
+  head: () => ({
+    meta: [
+      { title: "AI Activity History — Ubuntu Labs" },
+      { name: "description", content: "Search, review, and reuse your saved AI-generated work in Ubuntu Labs." },
+      { property: "og:title", content: "AI Activity History — Ubuntu Labs" },
+      { property: "og:description", content: "Search, review, and reuse your saved AI-generated work in Ubuntu Labs." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+});
 
 const toolMeta: Record<ToolKind, { label: string; icon: React.ComponentType<{ className?: string }> }> = {
   email: { label: "Email", icon: Mail },

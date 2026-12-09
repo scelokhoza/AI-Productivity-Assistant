@@ -3,6 +3,7 @@ import { LayoutDashboard, MessageSquare, Wrench, History, Sparkles, LogOut, Layo
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import ubuntuLabsIcon from "@/assets/ubuntu-labs-icon.jpg.asset.json";
 import {
   Sidebar,
   SidebarContent,
@@ -46,14 +47,9 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b">
         <div className="flex items-center gap-2 px-2 py-2">
-          <div
-            className="flex h-8 w-8 items-center justify-center rounded-lg"
-            style={{ background: "var(--gradient-primary)" }}
-          >
-            <Sparkles className="h-4 w-4 text-primary-foreground" />
-          </div>
+          <img src={ubuntuLabsIcon.url} alt="" className="h-8 w-8 rounded-md object-cover" />
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-semibold leading-tight">FlowMind</span>
+            <span className="text-sm font-semibold leading-tight">Ubuntu Labs</span>
             <span className="text-[10px] text-muted-foreground leading-tight">Productivity AI</span>
           </div>
         </div>

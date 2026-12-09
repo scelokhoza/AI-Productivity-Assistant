@@ -20,7 +20,19 @@ import { Button } from "@/components/ui/button";
 import { useHistory } from "@/lib/history-store";
 import { TEMPLATES, CATEGORY_META, type Template } from "@/lib/templates";
 
-export const Route = createFileRoute("/_authenticated/")({ component: Dashboard });
+export const Route = createFileRoute("/_authenticated/")({
+  component: Dashboard,
+  head: () => ({
+    meta: [
+      { title: "Dashboard — Ubuntu Labs" },
+      { name: "description", content: "Track your AI activity and launch workplace tools and prompt templates from the Ubuntu Labs dashboard." },
+      { property: "og:title", content: "Dashboard — Ubuntu Labs" },
+      { property: "og:description", content: "Track your AI activity and launch workplace tools and prompt templates from the Ubuntu Labs dashboard." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+});
 
 const quickActions = [
   { title: "Generate Email", desc: "Draft a professional email in seconds", icon: Mail, to: "/tools", tab: "email" },

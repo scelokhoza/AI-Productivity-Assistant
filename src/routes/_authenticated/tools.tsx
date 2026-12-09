@@ -33,6 +33,16 @@ const search = z.object({
 export const Route = createFileRoute("/_authenticated/tools")({
   validateSearch: search,
   component: ToolsPage,
+  head: () => ({
+    meta: [
+      { title: "Productivity Tools — Ubuntu Labs" },
+      { name: "description", content: "Draft professional emails, summarize meeting notes, plan tasks, and research topics with Ubuntu Labs." },
+      { property: "og:title", content: "Productivity Tools — Ubuntu Labs" },
+      { property: "og:description", content: "Draft professional emails, summarize meeting notes, plan tasks, and research topics with Ubuntu Labs." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
 });
 
 function ToolsPage() {

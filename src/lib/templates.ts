@@ -66,7 +66,7 @@ export const TEMPLATES: Template[] = [
     description: "Re-engage a client after a proposal, meeting, or demo.",
     category: "email",
     tool: "email",
-    accent: "from-sky-500/20 to-indigo-500/10",
+    accent: "from-slate-500/20 to-teal-500/10",
     prefill: {
       email: {
         purpose: "Follow up with a client after our recent conversation",
@@ -83,7 +83,7 @@ export const TEMPLATES: Template[] = [
     description: "Share a company-wide update with the right context and tone.",
     category: "email",
     tool: "email",
-    accent: "from-emerald-500/20 to-teal-500/10",
+    accent: "from-emerald-500/20 to-slate-500/10",
     prefill: {
       email: {
         purpose: "Announce an important internal update to the whole company",
@@ -100,7 +100,7 @@ export const TEMPLATES: Template[] = [
     description: "Introduce yourself to a prospect and open a real conversation.",
     category: "email",
     tool: "email",
-    accent: "from-fuchsia-500/20 to-purple-500/10",
+    accent: "from-zinc-500/20 to-cyan-500/10",
     prefill: {
       email: {
         purpose: "Introduce our product and book a discovery call",
@@ -119,7 +119,7 @@ export const TEMPLATES: Template[] = [
     description: "Draft a focused agenda so the meeting stays on track.",
     category: "meetings",
     tool: "tasks",
-    accent: "from-amber-500/20 to-orange-500/10",
+    accent: "from-amber-500/20 to-slate-500/10",
     prefill: {
       tasks: {
         tasks:
@@ -136,7 +136,7 @@ export const TEMPLATES: Template[] = [
     description: "Turn raw meeting notes into a shareable recap with actions.",
     category: "meetings",
     tool: "summary",
-    accent: "from-blue-500/20 to-cyan-500/10",
+    accent: "from-cyan-500/20 to-zinc-500/10",
     prefill: {
       summary: {
         notes:
@@ -150,7 +150,7 @@ export const TEMPLATES: Template[] = [
     description: "A thoughtful agenda for a manager–report weekly check-in.",
     category: "meetings",
     tool: "tasks",
-    accent: "from-rose-500/20 to-pink-500/10",
+    accent: "from-emerald-500/20 to-zinc-500/10",
     prefill: {
       tasks: {
         tasks:
@@ -169,7 +169,7 @@ export const TEMPLATES: Template[] = [
     description: "Communicate progress, risks, and next steps to stakeholders.",
     category: "project",
     tool: "email",
-    accent: "from-indigo-500/20 to-blue-500/10",
+    accent: "from-slate-600/20 to-teal-500/10",
     prefill: {
       email: {
         purpose: "Send a stakeholder project status update",
@@ -186,7 +186,7 @@ export const TEMPLATES: Template[] = [
     description: "Identify, rank, and plan mitigations for project risks.",
     category: "project",
     tool: "tasks",
-    accent: "from-red-500/20 to-orange-500/10",
+    accent: "from-orange-500/20 to-zinc-500/10",
     prefill: {
       tasks: {
         tasks:
@@ -203,7 +203,7 @@ export const TEMPLATES: Template[] = [
     description: "Prioritize a realistic sprint backlog with clear ownership.",
     category: "project",
     tool: "tasks",
-    accent: "from-violet-500/20 to-purple-500/10",
+    accent: "from-slate-500/20 to-emerald-500/10",
     prefill: {
       tasks: {
         tasks:
@@ -222,7 +222,7 @@ export const TEMPLATES: Template[] = [
     description: "A structured briefing on any topic with insights and next steps.",
     category: "research",
     tool: "research",
-    accent: "from-cyan-500/20 to-sky-500/10",
+    accent: "from-cyan-500/20 to-slate-500/10",
     prefill: {
       research: {
         topic: "Enterprise AI adoption in 2026",
@@ -238,7 +238,7 @@ export const TEMPLATES: Template[] = [
     description: "Compare competitors' positioning, strengths, and gaps.",
     category: "research",
     tool: "research",
-    accent: "from-teal-500/20 to-emerald-500/10",
+    accent: "from-teal-500/20 to-zinc-500/10",
     prefill: {
       research: {
         topic: "Competitive landscape in our category",
@@ -254,7 +254,7 @@ export const TEMPLATES: Template[] = [
     description: "Surface the trends shaping a market and what they imply.",
     category: "research",
     tool: "research",
-    accent: "from-lime-500/20 to-emerald-500/10",
+    accent: "from-lime-500/20 to-teal-500/10",
     prefill: {
       research: {
         topic: "Emerging trends in our target market",
@@ -272,7 +272,7 @@ export const TEMPLATES: Template[] = [
     description: "A clean weekly recap of progress, priorities, and blockers.",
     category: "reporting",
     tool: "summary",
-    accent: "from-orange-500/20 to-amber-500/10",
+    accent: "from-amber-500/20 to-teal-500/10",
     prefill: {
       summary: {
         notes:
@@ -286,7 +286,7 @@ export const TEMPLATES: Template[] = [
     description: "Executive-ready MBR summary with themes and asks.",
     category: "reporting",
     tool: "summary",
-    accent: "from-slate-500/20 to-zinc-500/10",
+    accent: "from-slate-500/20 to-cyan-500/10",
     prefill: {
       summary: {
         notes:
@@ -300,7 +300,7 @@ export const TEMPLATES: Template[] = [
     description: "Retrospective on the quarter's goals with clear takeaways.",
     category: "reporting",
     tool: "summary",
-    accent: "from-yellow-500/20 to-amber-500/10",
+    accent: "from-yellow-500/20 to-zinc-500/10",
     prefill: {
       summary: {
         notes:

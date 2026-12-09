@@ -1,8 +1,8 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import ubuntuLabsIcon from "@/assets/ubuntu-labs-icon.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +13,16 @@ import { Toaster } from "@/components/ui/sonner";
 export const Route = createFileRoute("/auth")({
   ssr: false,
   component: AuthPage,
+  head: () => ({
+    meta: [
+      { title: "Sign In — Ubuntu Labs" },
+      { name: "description", content: "Sign in or create an Ubuntu Labs account to use workplace AI tools." },
+      { property: "og:title", content: "Sign In — Ubuntu Labs" },
+      { property: "og:description", content: "Sign in or create an Ubuntu Labs account to use workplace AI tools." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
 });
 
 function AuthPage() {
@@ -59,14 +69,9 @@ function AuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
         <Link to="/auth" className="mb-6 flex items-center justify-center gap-2">
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl"
-            style={{ background: "var(--gradient-primary)" }}
-          >
-            <Sparkles className="h-5 w-5 text-primary-foreground" />
-          </div>
+          <img src={ubuntuLabsIcon.url} alt="" className="h-10 w-10 rounded-lg object-cover" />
           <div className="text-left">
-            <div className="text-sm font-semibold leading-tight">FlowMind</div>
+            <div className="text-sm font-semibold leading-tight">Ubuntu Labs</div>
             <div className="text-[10px] text-muted-foreground leading-tight">Productivity AI</div>
           </div>
         </Link>

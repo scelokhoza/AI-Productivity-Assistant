@@ -1,6 +1,6 @@
-# FlowMind — AI Workplace Productivity Assistant
+# Ubuntu Labs — AI Workplace Productivity Assistant
 
-FlowMind is a modern, responsive SaaS-style web application that helps professionals boost workplace productivity through AI-assisted tools. It pairs a polished component-based frontend with a real LLM backend, Supabase authentication, and lightweight team collaboration.
+Ubuntu Labs is a modern, responsive SaaS-style web application that helps professionals boost workplace productivity through AI-assisted tools. It pairs a polished component-based frontend with a real LLM backend, Supabase authentication, and lightweight team collaboration.
 
 > **Note:** AI-generated content may require human review before use.
 
@@ -133,9 +133,10 @@ bun run start
 
 ## 🎨 Design System
 
-FlowMind uses a fully token-based design system defined in `src/styles.css`:
+Ubuntu Labs uses a fully token-based design system defined in `src/styles.css`:
 
 - **Colors** — all values use `oklch` for perceptual uniformity
+- **Brand palette** — charcoal and silver neutrals with a restrained teal accent inspired by the Ubuntu Labs icon
 - **Semantic tokens** — `primary`, `secondary`, `accent`, `muted`, `sidebar-*`, etc.
 - **Gradients & shadows** — `--gradient-primary`, `--shadow-elegant`
 - **Dark mode** — full parity via `.dark` class overrides
@@ -147,7 +148,7 @@ All components consume tokens through Tailwind utilities (`bg-primary`, `text-mu
 
 ## 🧠 How the "AI" Works
 
-FlowMind calls a real LLM through the **Lovable AI Gateway**. The client-side helpers in `src/lib/ai-service.ts` (`generateEmail`, `summarizeNotes`, `planTasks`, `researchTopic`, `chatReply`) invoke a TanStack server function (`runAi` in `src/lib/ai.functions.ts`), which forwards the request to the gateway using the Vercel AI SDK (`@ai-sdk/openai-compatible` + `ai`).
+Ubuntu Labs calls a real LLM through the **Lovable AI Gateway**. The client-side helpers in `src/lib/ai-service.ts` (`generateEmail`, `summarizeNotes`, `planTasks`, `researchTopic`, `chatReply`) invoke a TanStack server function (`runAi` in `src/lib/ai.functions.ts`), which forwards the request to the gateway using the Vercel AI SDK (`@ai-sdk/openai-compatible` + `ai`).
 
 - Model: `google/gemini-3-flash-preview`
 - Each tool has its own system prompt tailored to the output format (structured markdown for summaries, plans, and research; plain-text emails).

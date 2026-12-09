@@ -14,7 +14,7 @@ export function AppLayout({ title, children }: { title: string; children: ReactN
             <div className="h-5 w-px bg-border" />
             <h1 className="text-sm font-semibold tracking-tight">{title}</h1>
             <div className="ml-auto text-xs text-muted-foreground hidden sm:block">
-              AI Workplace Productivity Assistant
+              Ubuntu Labs
             </div>
           </header>
           <main className="flex-1 p-4 md:p-8">{children}</main>

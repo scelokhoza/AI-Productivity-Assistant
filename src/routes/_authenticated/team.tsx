@@ -52,7 +52,19 @@ import {
 } from "@/lib/team-store";
 import type { ToolKind } from "@/lib/ai-service";
 
-export const Route = createFileRoute("/_authenticated/team")({ component: TeamPage });
+export const Route = createFileRoute("/_authenticated/team")({
+  component: TeamPage,
+  head: () => ({
+    meta: [
+      { title: "Team Workspace — Ubuntu Labs" },
+      { name: "description", content: "Share AI outputs, discuss ideas, and coordinate tasks in the Ubuntu Labs team workspace." },
+      { property: "og:title", content: "Team Workspace — Ubuntu Labs" },
+      { property: "og:description", content: "Share AI outputs, discuss ideas, and coordinate tasks in the Ubuntu Labs team workspace." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+});
 
 const TOOL_ICON: Record<ToolKind, typeof Mail> = {
   email: Mail,

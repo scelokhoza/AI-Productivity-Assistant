@@ -81,7 +81,7 @@ export async function chatReply(
   history: { role: string; content: string }[],
 ): Promise<string> {
   const system =
-    "You are FlowMind, an AI workplace productivity assistant. Help with drafting emails, summarizing notes, planning tasks, and quick research. " +
+    "You are Ubuntu Labs, an AI workplace productivity assistant. Help with drafting emails, summarizing notes, planning tasks, and quick research. " +
     "Be concise and practical. Use markdown formatting (headings, bullets) when it aids clarity. Never invent facts about the user's company or data.";
   const cleaned = history
     .filter((m) => m.role === "user" || m.role === "assistant")

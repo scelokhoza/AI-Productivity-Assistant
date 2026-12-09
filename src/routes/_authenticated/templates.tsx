@@ -22,6 +22,16 @@ import {
 
 export const Route = createFileRoute("/_authenticated/templates")({
   component: TemplatesPage,
+  head: () => ({
+    meta: [
+      { title: "Prompt Templates — Ubuntu Labs" },
+      { name: "description", content: "Browse ready-to-use workplace prompts for email, meetings, projects, research, and reporting in Ubuntu Labs." },
+      { property: "og:title", content: "Prompt Templates — Ubuntu Labs" },
+      { property: "og:description", content: "Browse ready-to-use workplace prompts for email, meetings, projects, research, and reporting in Ubuntu Labs." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
 });
 
 const CATEGORY_ICONS: Record<TemplateCategory, typeof Mail> = {

@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Send, Sparkles, User, Info } from "lucide-react";
+import { Send, User, Info } from "lucide-react";
 import { toast } from "sonner";
+import ubuntuLabsIcon from "@/assets/ubuntu-labs-icon.jpg.asset.json";
 import { AppLayout } from "@/components/app-layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,7 +10,19 @@ import { Textarea } from "@/components/ui/textarea";
 import { chatReply, DISCLAIMER } from "@/lib/ai-service";
 import { addHistoryEntry } from "@/lib/history-store";
 
-export const Route = createFileRoute("/_authenticated/assistant")({ component: AssistantPage });
+export const Route = createFileRoute("/_authenticated/assistant")({
+  component: AssistantPage,
+  head: () => ({
+    meta: [
+      { title: "AI Assistant — Ubuntu Labs" },
+      { name: "description", content: "Work through email drafts, meeting notes, task plans, and research with the Ubuntu Labs AI assistant." },
+      { property: "og:title", content: "AI Assistant — Ubuntu Labs" },
+      { property: "og:description", content: "Work through email drafts, meeting notes, task plans, and research with the Ubuntu Labs AI assistant." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+});
 
 interface Msg { id: string; role: "user" | "assistant"; content: string; ts: number }
 
@@ -66,10 +79,9 @@ function AssistantPage() {
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <div
-                  className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-primary-foreground"
-                  style={{ background: "var(--gradient-primary)" }}
+                  className="mb-4 h-14 w-14 overflow-hidden rounded-2xl border border-border"
                 >
-                  <Sparkles className="h-6 w-6" />
+                  <img src={ubuntuLabsIcon.url} alt="" className="h-full w-full object-cover" />
                 </div>
                 <h3 className="text-lg font-semibold">How can I help you today?</h3>
                 <p className="mb-6 mt-1 text-sm text-muted-foreground">Try one of the suggestions below or type your own.</p>
@@ -109,7 +121,7 @@ function AssistantPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-                placeholder="Ask FlowMind anything about work…"
+                placeholder="Ask Ubuntu Labs anything about work…"
                 rows={1}
                 className="min-h-[44px] resize-none"
               />
@@ -136,11 +148,8 @@ function Avatar({ role }: { role: "user" | "assistant" }) {
     );
   }
   return (
-    <div
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-primary-foreground"
-      style={{ background: "var(--gradient-primary)" }}
-    >
-      <Sparkles className="h-4 w-4" />
+    <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-border">
+      <img src={ubuntuLabsIcon.url} alt="" className="h-full w-full object-cover" />
     </div>
   );
 }
