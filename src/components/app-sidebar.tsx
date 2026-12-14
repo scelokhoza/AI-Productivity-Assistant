@@ -1,9 +1,10 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { getRouteApi, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { LayoutDashboard, MessageSquare, Wrench, History, Sparkles, LogOut, LayoutTemplate, Users } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import ubuntuLabsIcon from "@/assets/ubuntu-labs-icon.jpg.asset.json";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   Sidebar,
   SidebarContent,
@@ -27,6 +28,7 @@ const items = [
 ];
 
 export function AppSidebar() {
+  const { user } = getRouteApi("/_authenticated").useRouteContext();
   const currentPath = useRouterState({ select: (r) => r.location.pathname });
   const isActive = (url: string) => (url === "/" ? currentPath === "/" : currentPath.startsWith(url));
   const navigate = useNavigate();
@@ -74,6 +76,22 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t">
+        <div className="mb-2 flex items-center gap-3 rounded-lg bg-muted/50 px-3 py-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-1">
+          <Avatar className="h-8 w-8 border border-border">
+            <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+              {(user.email?.trim().charAt(0) || "U").toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+            <p className="truncate text-xs font-medium" title={user.email ?? "Signed in"}>
+              {user.email ?? "Signed in"}
+            </p>
+            <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              Signed in
+            </p>
+          </div>
+        </div>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton onClick={handleSignOut} tooltip="Sign out">
